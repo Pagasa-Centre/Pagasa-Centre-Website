@@ -3,9 +3,12 @@ export default function CharityStory() {
     <section className="py-20 lg:py-28 bg-white" id="charity-story">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="w-14 h-1 bg-neutral-800 mb-7" />
-        <h2 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 mb-8 leading-tight">
+        <h2 className="text-4xl sm:text-5xl font-extrabold text-neutral-900 mb-3 leading-tight">
           Pag-Asa Centre as a Charity
         </h2>
+        <p className="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-8">
+          Registered Charity No. 1122150
+        </p>
 
         <div className="space-y-5 text-neutral-700 text-base leading-relaxed">
           <p>

@@ -14,7 +14,7 @@ export default function OurStory() {
             presence, possess sincere integrity and a deep craving to reach
             the lost, walk in a spirit-filled faith, grounded in humility and
             brokenness. We are a registered charity institution by the Charity
-            Commission of the United Kingdom.
+            Commission of the United Kingdom (Charity No. 1122150).
           </p>
           <p>
             Pag-Asa Centre has a God-ordained mandate to present the Gospel of
