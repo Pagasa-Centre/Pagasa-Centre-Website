@@ -167,17 +167,7 @@ export default function Footer() {
             © {year} Pag-Asa Centre. All rights reserved. · Registered Charity
             No. 1122150
           </p>
-          <p>
-            Built by{" "}
-            <a
-              href="https://goldliontechnologies.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              Goldlion Technologies
-            </a>
-          </p>
+          <p>Built by Pag-Asa Centre</p>
         </div>
       </div>
     </footer>
