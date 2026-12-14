@@ -278,6 +278,7 @@ export const ministries: Ministry[] = [
     description:
       "Ushers are the first representatives of Jesus Christ that people meet at a worship service.",
     imageUrl: "/ministry-ushering.jpg",
+    leaders: [{ name: "Bhing Oliveros" }, { name: "Ash Ramanah" }],
   },
 ];
 
