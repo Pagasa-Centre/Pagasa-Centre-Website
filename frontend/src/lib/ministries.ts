@@ -40,7 +40,7 @@ export const ministries: Ministry[] = [
       "The Production ministry is responsible for transporting, assembling, and storing the church's assets and equipment. This ministry involves some lifting and coordination however it is so rewarding to see that all the equipment are working and in its right place.",
     imageUrl: "/ministry-production.jpg",
     location: "Jo Richardson Community School",
-    leaders: [{ name: "Kenneth Camposano" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Kenneth Camposano" }],
     aboutSections: [
       {
         body: [
@@ -59,7 +59,7 @@ export const ministries: Ministry[] = [
       "Our Children's Ministry is dedicated to nurturing their spiritual growth and helping them discover the love of Jesus Christ.",
     imageUrl: "/ministry-children.jpg",
     location: "Jo Richardson Community School",
-    leaders: [{ name: "Regina Bulaong" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Regina Bulaong" }],
     aboutSections: [
       {
         body: [
@@ -103,7 +103,7 @@ export const ministries: Ministry[] = [
       "The Media Ministry is the Church's evangelistic extension that focuses on using media to spread the word of God.",
     imageUrl: "/ministry-media.jpg",
     location: "Jo Richardson Community School",
-    leaders: [{ name: "Diane Nadurata" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Diane Nadurata" }],
     aboutSections: [
       {
         body: [
@@ -133,7 +133,7 @@ export const ministries: Ministry[] = [
       "Our Creative Arts Ministry is dedicated to creating a vibrant space where these gifts can flourish, and where we can collectively use them to glorify the Lord.",
     imageUrl: "/ministry-creative.jpg",
     location: "Jo Richardson - Drama Studio 2",
-    leaders: [{ name: "Nathan Gordon" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Nathan Gordon" }],
     aboutSections: [
       {
         body: [
@@ -197,7 +197,7 @@ export const ministries: Ministry[] = [
       "Through music, we have the privilege to lead ourselves and others into a profound connection with the Divine. Our songs and melodies become a conduit through which we offer ourselves as living sacrifices wholly dedicated to the Lord's purpose.",
     imageUrl: "/ministry-music.jpg",
     location: "77 Oval Road North, RM10 9ET",
-    leaders: [{ name: "Rommel Butawan" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Rommel Butawan" }],
     aboutSections: [
       {
         body: [
