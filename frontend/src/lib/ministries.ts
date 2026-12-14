@@ -103,7 +103,7 @@ export const ministries: Ministry[] = [
       "The Media Ministry is the Church's evangelistic extension that focuses on using media to spread the word of God.",
     imageUrl: "/ministry-media.jpg",
     location: "Jo Richardson Community School",
-    leaders: [{ name: "Gian Ambat" }, { name: "Ash Ramanah" }],
+    leaders: [{ name: "Diane Nadurata" }, { name: "Ash Ramanah" }],
     aboutSections: [
       {
         body: [
@@ -114,7 +114,7 @@ export const ministries: Ministry[] = [
       {
         heading: "How to get involved in the ministry?",
         body: [
-          "Please contact Pastor Gian or your cell leader if you want to be a member. You can also click \"Get Involved\" below and fill in the form!",
+          "Please contact Diane Nadurata or your cell leader if you want to be a member. You can also click \"Get Involved\" below and fill in the form!",
         ],
       },
       {
