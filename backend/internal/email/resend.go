@@ -41,7 +41,7 @@ func (r *ResendMailer) SendDepositConfirmation(ctx context.Context, p notify.Dep
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendAllocationReleased(ctx context.Context, p notify.AllocationReleased) error {
@@ -49,7 +49,7 @@ func (r *ResendMailer) SendAllocationReleased(ctx context.Context, p notify.Allo
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendStaffAllocationReleased(ctx context.Context, p notify.StaffAllocationReleased) error {
@@ -57,7 +57,7 @@ func (r *ResendMailer) SendStaffAllocationReleased(ctx context.Context, p notify
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceInvoice) error {
@@ -65,7 +65,7 @@ func (r *ResendMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceI
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoice) error {
@@ -73,7 +73,7 @@ func (r *ResendMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoi
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid) error {
@@ -81,7 +81,7 @@ func (r *ResendMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendBalancePaidConfirmation(ctx context.Context, p notify.BalancePaidConfirmation) error {
@@ -89,7 +89,7 @@ func (r *ResendMailer) SendBalancePaidConfirmation(ctx context.Context, p notify
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.SponsorshipConfirmed) error {
@@ -97,7 +97,7 @@ func (r *ResendMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.Sp
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendAccommodationChanged(ctx context.Context, p notify.AccommodationChangedNotice) error {
@@ -105,7 +105,7 @@ func (r *ResendMailer) SendAccommodationChanged(ctx context.Context, p notify.Ac
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendBookingUpdated(ctx context.Context, p notify.BookingUpdated) error {
@@ -113,7 +113,7 @@ func (r *ResendMailer) SendBookingUpdated(ctx context.Context, p notify.BookingU
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, "")
+	return r.sendCamp(ctx, p.ToEmail, subject, body)
 }
 
 func (r *ResendMailer) SendMinistryInterest(ctx context.Context, p notify.MinistryInterest) error {
@@ -121,7 +121,7 @@ func (r *ResendMailer) SendMinistryInterest(ctx context.Context, p notify.Minist
 	if err != nil {
 		return err
 	}
-	return r.sendAs(ctx, withDisplayName(r.from, churchSenderName), p.ToEmail, subject, body, p.ReplyTo)
+	return r.send(ctx, p.ToEmail, subject, body, p.ReplyTo)
 }
 
 type resendRequest struct {
@@ -140,6 +140,10 @@ type resendErrorBody struct {
 
 func (r *ResendMailer) send(ctx context.Context, to, subject, htmlBody, replyTo string) error {
 	return r.sendAs(ctx, r.from, to, subject, htmlBody, replyTo)
+}
+
+func (r *ResendMailer) sendCamp(ctx context.Context, to, subject, htmlBody string) error {
+	return r.sendAs(ctx, withDisplayName(r.from, campSenderName), to, subject, htmlBody, "")
 }
 
 func (r *ResendMailer) sendAs(ctx context.Context, from, to, subject, htmlBody, replyTo string) error {

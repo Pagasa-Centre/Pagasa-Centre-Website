@@ -5,8 +5,8 @@ import (
 	"net/mail"
 )
 
-// Camp emails keep the display name configured in EMAIL_FROM / SMTP_FROM.
-const churchSenderName = "Pag-Asa Centre"
+// Non-camp emails use the display name configured in EMAIL_FROM / SMTP_FROM.
+const campSenderName = "PC Summer Camp 2026"
 
 func withDisplayName(from, name string) string {
 	a, err := mail.ParseAddress(from)

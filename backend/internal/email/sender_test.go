@@ -15,12 +15,12 @@ func TestWithDisplayName(t *testing.T) {
 	cases := []struct {
 		from, want string
 	}{
-		{"PC Summer Camp 2026 <IT.Admin@pagasacentre.com>", "Pag-Asa Centre <IT.Admin@pagasacentre.com>"},
-		{"IT.Admin@pagasacentre.com", "Pag-Asa Centre <IT.Admin@pagasacentre.com>"},
+		{"Pag-Asa Centre <IT.Admin@pagasacentre.com>", "PC Summer Camp 2026 <IT.Admin@pagasacentre.com>"},
+		{"IT.Admin@pagasacentre.com", "PC Summer Camp 2026 <IT.Admin@pagasacentre.com>"},
 		{"not an address", "not an address"},
 	}
 	for _, c := range cases {
-		if got := withDisplayName(c.from, churchSenderName); got != c.want {
+		if got := withDisplayName(c.from, campSenderName); got != c.want {
 			t.Errorf("withDisplayName(%q) = %q, want %q", c.from, got, c.want)
 		}
 	}
@@ -44,9 +44,9 @@ func (c *captureTransport) RoundTrip(req *http.Request) (*http.Response, error) 
 	}, nil
 }
 
-func TestResendMailer_ministryInterestUsesChurchSenderName(t *testing.T) {
+func TestResendMailer_campEmailsUseCampSenderName(t *testing.T) {
 	transport := &captureTransport{}
-	m := NewResendMailer("re_test", "PC Summer Camp 2026 <IT.Admin@pagasacentre.com>")
+	m := NewResendMailer("re_test", "Pag-Asa Centre <IT.Admin@pagasacentre.com>")
 	m.client = &http.Client{Transport: transport}
 	ctx := context.Background()
 
@@ -72,6 +72,9 @@ func TestResendMailer_ministryInterestUsesChurchSenderName(t *testing.T) {
 	}
 	if got := transport.bodies[0].From; got != "Pag-Asa Centre <IT.Admin@pagasacentre.com>" {
 		t.Errorf("ministry interest From = %q", got)
+	}
+	if got := transport.bodies[0].ReplyTo; len(got) != 1 || got[0] != "visitor@example.com" {
+		t.Errorf("ministry interest ReplyTo = %v", got)
 	}
 	if got := transport.bodies[1].From; got != "PC Summer Camp 2026 <IT.Admin@pagasacentre.com>" {
 		t.Errorf("camp email From = %q", got)
