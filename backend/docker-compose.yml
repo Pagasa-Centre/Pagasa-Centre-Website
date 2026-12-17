@@ -43,6 +43,8 @@ services:
       STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-whsec_placeholder}"
       STRIPE_SUCCESS_URL: "${STRIPE_SUCCESS_URL:-http://localhost:3000/camp/registration/success?session_id={CHECKOUT_SESSION_ID}}"
       STRIPE_CANCEL_URL: "${STRIPE_CANCEL_URL:-http://localhost:3000/camp/registration/cancelled}"
+      DONATION_SUCCESS_URL: "${DONATION_SUCCESS_URL:-http://localhost:3000/donate/thanks?session_id={CHECKOUT_SESSION_ID}}"
+      DONATION_CANCEL_URL: "${DONATION_CANCEL_URL:-http://localhost:3000/donate}"
       # SMTP values are also read from .env. Leave SMTP_HOST blank to fall back
       # to the no-op mailer that just logs the email instead of sending it.
       SMTP_HOST: "${SMTP_HOST:-}"

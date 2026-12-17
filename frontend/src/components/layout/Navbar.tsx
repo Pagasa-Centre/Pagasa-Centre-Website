@@ -72,13 +72,21 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop CTA */}
-        <Link
-          href="/schedule"
-          className="hidden lg:inline-flex items-center px-6 py-3 bg-white text-neutral-900 font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-colors"
-        >
-          Get Involved
-        </Link>
+        {/* Desktop CTAs */}
+        <div className="hidden lg:flex items-center gap-3">
+          <Link
+            href="/donate"
+            className="inline-flex items-center px-6 py-3 bg-primary text-white font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-neutral-900 transition-colors"
+          >
+            Donate
+          </Link>
+          <Link
+            href="/schedule"
+            className="inline-flex items-center px-6 py-3 bg-white text-neutral-900 font-bold text-xs uppercase tracking-widest hover:bg-primary hover:text-white transition-colors"
+          >
+            Get Involved
+          </Link>
+        </div>
 
         {/* Hamburger (only when menu closed) */}
         {!menuOpen && (
@@ -164,8 +172,15 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Bottom CTA */}
-          <div className="px-6 sm:px-8 pb-10 pt-4 shrink-0">
+          {/* Bottom CTAs */}
+          <div className="px-6 sm:px-8 pb-10 pt-4 shrink-0 flex flex-col gap-3">
+            <Link
+              href="/donate"
+              onClick={closeMenu}
+              className="block w-full text-center px-6 py-4 bg-primary text-white font-bold text-sm uppercase tracking-widest hover:bg-white hover:text-neutral-900 transition-colors"
+            >
+              Donate
+            </Link>
             <Link
               href="/schedule"
               onClick={closeMenu}

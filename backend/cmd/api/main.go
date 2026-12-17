@@ -21,6 +21,7 @@ import (
 	authapi "pagasacentre/backend/internal/api/auth"
 	campapi "pagasacentre/backend/internal/api/camp"
 	consentapi "pagasacentre/backend/internal/api/consent"
+	donationapi "pagasacentre/backend/internal/api/donation"
 	paymentapi "pagasacentre/backend/internal/api/payment"
 	regapi "pagasacentre/backend/internal/api/registration"
 	ministryinterestapi "pagasacentre/backend/internal/api/ministryinterest"
@@ -43,6 +44,8 @@ import (
 	campstorage "pagasacentre/backend/internal/camp/storage"
 	"pagasacentre/backend/internal/campadmin"
 	"pagasacentre/backend/internal/config"
+	"pagasacentre/backend/internal/donation"
+	donationstorage "pagasacentre/backend/internal/donation/storage"
 	"pagasacentre/backend/internal/email"
 	"pagasacentre/backend/internal/http/router"
 	"pagasacentre/backend/internal/ministryinterest"
@@ -248,6 +251,9 @@ func main() {
 	ministryInterestRepo := ministryintereststorage.NewRepository(pool)
 	ministryInterestSvc := ministryinterest.NewService(ministryInterestRepo, mailer)
 
+	donationRepo := donationstorage.NewRepository(pool)
+	donationSvc := donation.NewService(donationRepo, stripeCli, cfg.DonationSuccessURL, cfg.DonationCancelURL)
+
 	sermonRepo := sermonstorage.NewRepository(pool)
 	var sermonFinder sermon.LiveFinder
 	if cfg.YouTubeAPIKey != "" && cfg.YouTubeChannelID != "" {
@@ -316,10 +322,11 @@ func main() {
 		CampHandler:          campapi.NewHandler(campSvc),
 		AccommodationHandler: accomapi.NewHandler(accSvc),
 		RegistrationHandler:  regapi.NewHandler(regSvc),
-		PaymentHandler:       paymentapi.NewHandler(paySvc, reconSvc, stripeCli),
+		PaymentHandler:       paymentapi.NewHandler(paySvc, reconSvc, stripeCli, donationSvc),
 		ConsentHandler:       consentapi.NewHandler(),
 		SermonHandler:           sermonapi.NewHandler(sermonSvc),
 		MinistryInterestHandler: ministryinterestapi.NewHandler(ministryInterestSvc),
+		DonationHandler:         donationapi.NewHandler(donationSvc),
 		CampSvc:                 campSvc,
 		RegSvc:               regSvc,
 		AdminSvc:             adminSvc,

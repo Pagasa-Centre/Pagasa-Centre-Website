@@ -24,14 +24,20 @@ type invoiceReconciler interface {
 	HandleInvoiceUncollectible(ctx context.Context, groupID string)
 }
 
+type donationWebhook interface {
+	HandleCheckoutCompleted(ctx context.Context, donationID, sessionID string) error
+	HandleCheckoutExpired(ctx context.Context, sessionID string) error
+}
+
 type Handler struct {
 	service   *paysvc.Service
 	reconcile invoiceReconciler
 	verifier  WebhookVerifier
+	donations donationWebhook
 }
 
-func NewHandler(service *paysvc.Service, reconcile invoiceReconciler, verifier WebhookVerifier) *Handler {
-	return &Handler{service: service, reconcile: reconcile, verifier: verifier}
+func NewHandler(service *paysvc.Service, reconcile invoiceReconciler, verifier WebhookVerifier, donations donationWebhook) *Handler {
+	return &Handler{service: service, reconcile: reconcile, verifier: verifier, donations: donations}
 }
 
 func (h *Handler) Webhook() http.HandlerFunc {
@@ -61,6 +67,19 @@ func (h *Handler) Webhook() http.HandlerFunc {
 			if sess.PaymentIntent != nil {
 				pi = sess.PaymentIntent.ID
 			}
+			if sess.Metadata["purpose"] == "donation" {
+				if h.donations == nil {
+					log.Printf("donation checkout completed but no donation handler configured")
+					http.Error(w, "internal", http.StatusInternalServerError)
+					return
+				}
+				if err := h.donations.HandleCheckoutCompleted(ctx, sess.Metadata["donation_id"], sess.ID); err != nil {
+					log.Printf("handle donation checkout.session.completed: %v", err)
+					http.Error(w, "internal", http.StatusInternalServerError)
+					return
+				}
+				break
+			}
 			if err := h.service.HandleCheckoutCompleted(ctx, paysvc.CheckoutCompleted{
 				SessionID:       sess.ID,
 				PaymentIntentID: pi,
@@ -75,6 +94,16 @@ func (h *Handler) Webhook() http.HandlerFunc {
 				log.Printf("decode session: %v", err)
 				http.Error(w, "decode payload", http.StatusBadRequest)
 				return
+			}
+			if sess.Metadata["purpose"] == "donation" {
+				if h.donations != nil {
+					if err := h.donations.HandleCheckoutExpired(ctx, sess.ID); err != nil {
+						log.Printf("handle donation checkout.session.expired: %v", err)
+						http.Error(w, "internal", http.StatusInternalServerError)
+						return
+					}
+				}
+				break
 			}
 			if err := h.service.HandleCheckoutExpired(ctx, sess.ID); err != nil {
 				log.Printf("handle checkout.session.expired: %v", err)

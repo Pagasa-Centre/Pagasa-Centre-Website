@@ -1,4 +1,7 @@
-const faqs: { question: string; answer: string }[] = [
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+const faqs: { question: string; answer: string | ReactNode }[] = [
   {
     question: "Is there a dress code for attending services?",
     answer: "There is no dress code. Come as you are!",
@@ -15,8 +18,15 @@ const faqs: { question: string; answer: string }[] = [
   },
   {
     question: "How can I donate to the church?",
-    answer:
-      "You can give online through our website. God bless your generosity!",
+    answer: (
+      <>
+        You can{" "}
+        <Link href="/donate" className="text-primary font-semibold hover:underline">
+          give online through our Donate page
+        </Link>
+        . God bless your generosity!
+      </>
+    ),
   },
   {
     question: "Are your services accessible online?",

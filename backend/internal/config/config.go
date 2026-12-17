@@ -16,6 +16,8 @@ type Config struct {
 	StripeWebhookSecret string
 	StripeSuccessURL    string
 	StripeCancelURL     string
+	DonationSuccessURL  string
+	DonationCancelURL   string
 	AllowedOrigin       string
 	PublicBaseURL       string
 	// Email config. Two possible backends, in priority order:
@@ -74,6 +76,8 @@ func Load() (Config, error) {
 		StripeWebhookSecret:       os.Getenv("STRIPE_WEBHOOK_SECRET"),
 		StripeSuccessURL:          os.Getenv("STRIPE_SUCCESS_URL"),
 		StripeCancelURL:           os.Getenv("STRIPE_CANCEL_URL"),
+		DonationSuccessURL:        os.Getenv("DONATION_SUCCESS_URL"),
+		DonationCancelURL:         os.Getenv("DONATION_CANCEL_URL"),
 		AllowedOrigin:             getEnv("CORS_ALLOWED_ORIGIN", "http://localhost:3000"),
 		PublicBaseURL:             getEnv("PUBLIC_BASE_URL", "http://localhost:8080"),
 		ResendAPIKey:              os.Getenv("RESEND_API_KEY"),
@@ -121,6 +125,12 @@ func Load() (Config, error) {
 	}
 	if cfg.StripeCancelURL == "" {
 		missing = append(missing, "STRIPE_CANCEL_URL")
+	}
+	if cfg.DonationSuccessURL == "" {
+		missing = append(missing, "DONATION_SUCCESS_URL")
+	}
+	if cfg.DonationCancelURL == "" {
+		missing = append(missing, "DONATION_CANCEL_URL")
 	}
 	if len(missing) > 0 {
 		return Config{}, fmt.Errorf("missing required env vars: %s", strings.Join(missing, ", "))

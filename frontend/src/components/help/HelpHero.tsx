@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function HelpHero() {
   return (
@@ -26,7 +27,13 @@ export default function HelpHero() {
           discover your purpose and experience the transformative power of
           faith.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+          <Link
+            href="/donate"
+            className="px-10 py-4 bg-primary text-white font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-neutral-900 transition-colors"
+          >
+            Donate
+          </Link>
           <a
             href="https://www.crowdfunder.co.uk/p/pag-asa-centre-christian-church"
             target="_blank"

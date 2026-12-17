@@ -95,6 +95,27 @@ export const ministryInterest = {
     }),
 };
 
+// --- Donations ---
+
+export type DonationCheckoutRequest = {
+  amount_pence: number;
+  email: string;
+  message?: string;
+  gift_aid: boolean;
+  donor_name?: string;
+  address_line1?: string;
+  address_city?: string;
+  address_postcode?: string;
+};
+
+export const donations = {
+  checkout: (body: DonationCheckoutRequest) =>
+    apiFetch<{ checkout_url: string }>("/api/donations/checkout", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+};
+
 // --- Camp registration ----------------------------------------------------
 
 export type CampConfig = {

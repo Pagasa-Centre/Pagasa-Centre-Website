@@ -9,6 +9,7 @@ const menuLinks = [
   { label: "Ministry", href: "/ministries" },
   { label: "Events", href: "/events" },
   { label: "Contact", href: "/contact" },
+  { label: "Donate", href: "/donate" },
 ];
 
 const socialLinks = [
