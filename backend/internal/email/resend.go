@@ -121,7 +121,7 @@ func (r *ResendMailer) SendMinistryInterest(ctx context.Context, p notify.Minist
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body, p.ReplyTo)
+	return r.sendAs(ctx, withDisplayName(r.from, churchSenderName), p.ToEmail, subject, body, p.ReplyTo)
 }
 
 type resendRequest struct {
@@ -139,11 +139,15 @@ type resendErrorBody struct {
 }
 
 func (r *ResendMailer) send(ctx context.Context, to, subject, htmlBody, replyTo string) error {
+	return r.sendAs(ctx, r.from, to, subject, htmlBody, replyTo)
+}
+
+func (r *ResendMailer) sendAs(ctx context.Context, from, to, subject, htmlBody, replyTo string) error {
 	if to == "" {
 		return fmt.Errorf("empty recipient")
 	}
 	reqBody := resendRequest{
-		From:    r.from,
+		From:    from,
 		To:      []string{to},
 		Subject: subject,
 		HTML:    htmlBody,

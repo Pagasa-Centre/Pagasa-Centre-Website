@@ -120,10 +120,14 @@ func (s *SMTPMailer) SendMinistryInterest(ctx context.Context, p notify.Ministry
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body, p.ReplyTo)
+	return s.sendAs(ctx, withDisplayName(s.from, churchSenderName), p.ToEmail, subject, body, p.ReplyTo)
 }
 
-func (s *SMTPMailer) send(_ context.Context, to, subject, htmlBody, replyTo string) error {
+func (s *SMTPMailer) send(ctx context.Context, to, subject, htmlBody, replyTo string) error {
+	return s.sendAs(ctx, s.from, to, subject, htmlBody, replyTo)
+}
+
+func (s *SMTPMailer) sendAs(_ context.Context, from, to, subject, htmlBody, replyTo string) error {
 	if to == "" {
 		return fmt.Errorf("empty recipient")
 	}
@@ -132,10 +136,10 @@ func (s *SMTPMailer) send(_ context.Context, to, subject, htmlBody, replyTo stri
 	// display-name form ("Name <foo@bar.com>"). The header keeps the full
 	// thing; the SMTP envelope-MAIL-FROM only accepts the bare address, and
 	// Gmail rejects display-name syntax there with 501 5.1.7.
-	envelopeFrom := envelopeAddress(s.from, s.username)
+	envelopeFrom := envelopeAddress(from, s.username)
 
 	headers := []string{
-		"From: " + s.from,
+		"From: " + from,
 		"To: " + to,
 		"Subject: " + subject,
 		"MIME-Version: 1.0",
