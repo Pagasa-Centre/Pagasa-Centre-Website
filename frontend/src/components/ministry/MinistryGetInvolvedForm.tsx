@@ -57,7 +57,7 @@ export default function MinistryGetInvolvedForm({
           Thank you
         </h2>
         <p className="text-neutral-600 leading-relaxed max-w-lg mx-auto">
-          Your interest in <strong>{ministryName}</strong> has been sent to the
+          Your interest in  <strong>{ministryName}</strong> has been sent to the
           ministry leaders. They&apos;ll be in touch soon.
         </p>
         <Link
