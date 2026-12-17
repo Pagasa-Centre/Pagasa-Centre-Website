@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"strings"
 
 	"pagasacentre/backend/internal/notify"
 )
@@ -457,6 +458,44 @@ func renderBookingUpdated(p notify.BookingUpdated) (subject, htmlBody string, er
 		rosterBlock,
 		chargeBlock,
 		invoiceBlock,
+	)
+	return subject, htmlBody, nil
+}
+
+func renderMinistryInterest(p notify.MinistryInterest) (subject, htmlBody string, err error) {
+	subject = fmt.Sprintf("New Get Involved interest — %s", p.MinistryName)
+	leader := p.ToName
+	if leader == "" {
+		leader = "there"
+	}
+	phoneBlock := ""
+	if strings.TrimSpace(p.VisitorPhone) != "" {
+		phoneBlock = fmt.Sprintf(`<p><strong>Phone:</strong> %s</p>`, template.HTMLEscapeString(p.VisitorPhone))
+	}
+	messageBlock := ""
+	if strings.TrimSpace(p.VisitorMsg) != "" {
+		messageBlock = fmt.Sprintf(
+			`<p style="margin:16px 0 4px;"><strong>Message:</strong></p><p style="white-space:pre-wrap;">%s</p>`,
+			template.HTMLEscapeString(p.VisitorMsg))
+	}
+	htmlBody = fmt.Sprintf(`<!DOCTYPE html>
+<html lang="en"><body style="font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif; color:#1a1a1a; line-height:1.55; max-width:600px; margin:0 auto; padding:24px;">
+  <h1 style="font-size:22px; margin:0 0 16px;">Someone wants to get involved</h1>
+  <p>Hi %s,</p>
+  <p>A visitor submitted the <strong>%s</strong> Get Involved form on the Pag-Asa Centre website.</p>
+  <p><strong>Name:</strong> %s</p>
+  <p><strong>Email:</strong> %s</p>
+  %s
+  %s
+  <p style="margin-top:24px;">Reply directly to this email to reach them (Reply-To is set to their address).</p>
+  <p style="margin-top:32px;">Pag-Asa Centre website</p>
+</body></html>`,
+		template.HTMLEscapeString(leader),
+		template.HTMLEscapeString(p.MinistryName),
+		template.HTMLEscapeString(p.VisitorName),
+		template.HTMLEscapeString(p.VisitorEmail),
+		phoneBlock,
+		messageBlock,
 	)
 	return subject, htmlBody, nil
 }

@@ -33,6 +33,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "production-team",
+    getInvolvedHref: "/ministry/production-team/get-involved",
     name: "Production Team",
     day: "Sunday",
     time: "2:00 PM",
@@ -52,6 +53,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "childrens-ministry",
+    getInvolvedHref: "/ministry/childrens-ministry/get-involved",
     name: "Children's Ministry",
     day: "Sunday",
     time: "3:00 PM",
@@ -96,6 +98,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "media-ministry",
+    getInvolvedHref: "/ministry/media-ministry/get-involved",
     name: "Media Ministry",
     day: "Sunday",
     time: "2:00 PM",
@@ -126,6 +129,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "creative-arts",
+    getInvolvedHref: "/ministry/creative-arts/get-involved",
     name: "Creative Arts",
     day: "Sunday",
     time: "12:30 PM",
@@ -190,6 +194,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "music-ministry",
+    getInvolvedHref: "/ministry/music-ministry/get-involved",
     name: "Music Ministry",
     day: "Saturday",
     time: "9:00 AM",
@@ -272,6 +277,7 @@ export const ministries: Ministry[] = [
   },
   {
     id: "ushering-security",
+    getInvolvedHref: "/ministry/ushering-security/get-involved",
     name: "Ushering & Security",
     day: "Sunday",
     time: "2:00 PM",

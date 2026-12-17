@@ -11,7 +11,8 @@ type RecordingMailer struct {
 	Sponsorships   []notify.SponsorshipConfirmed
 	BalancePaid    []notify.BalancePaidConfirmation
 	AccomChanged   []notify.AccommodationChangedNotice
-	BookingUpdated []notify.BookingUpdated
+	BookingUpdated    []notify.BookingUpdated
+	MinistryInterests []notify.MinistryInterest
 }
 
 func (m *RecordingMailer) SendBookingUpdated(_ context.Context, p notify.BookingUpdated) error {
@@ -31,5 +32,10 @@ func (m *RecordingMailer) SendBalancePaidConfirmation(_ context.Context, p notif
 
 func (m *RecordingMailer) SendAccommodationChanged(_ context.Context, p notify.AccommodationChangedNotice) error {
 	m.AccomChanged = append(m.AccomChanged, p)
+	return nil
+}
+
+func (m *RecordingMailer) SendMinistryInterest(_ context.Context, p notify.MinistryInterest) error {
+	m.MinistryInterests = append(m.MinistryInterests, p)
 	return nil
 }

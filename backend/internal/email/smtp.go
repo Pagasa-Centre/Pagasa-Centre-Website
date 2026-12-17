@@ -40,7 +40,7 @@ func (s *SMTPMailer) SendDepositConfirmation(ctx context.Context, p notify.Depos
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendAllocationReleased(ctx context.Context, p notify.AllocationReleased) error {
@@ -48,7 +48,7 @@ func (s *SMTPMailer) SendAllocationReleased(ctx context.Context, p notify.Alloca
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendStaffAllocationReleased(ctx context.Context, p notify.StaffAllocationReleased) error {
@@ -56,7 +56,7 @@ func (s *SMTPMailer) SendStaffAllocationReleased(ctx context.Context, p notify.S
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceInvoice) error {
@@ -64,7 +64,7 @@ func (s *SMTPMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceInv
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoice) error {
@@ -72,7 +72,7 @@ func (s *SMTPMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoice
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid) error {
@@ -80,7 +80,7 @@ func (s *SMTPMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid) 
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendBalancePaidConfirmation(ctx context.Context, p notify.BalancePaidConfirmation) error {
@@ -88,7 +88,7 @@ func (s *SMTPMailer) SendBalancePaidConfirmation(ctx context.Context, p notify.B
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.SponsorshipConfirmed) error {
@@ -96,7 +96,7 @@ func (s *SMTPMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.Spon
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendAccommodationChanged(ctx context.Context, p notify.AccommodationChangedNotice) error {
@@ -104,7 +104,7 @@ func (s *SMTPMailer) SendAccommodationChanged(ctx context.Context, p notify.Acco
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (s *SMTPMailer) SendBookingUpdated(ctx context.Context, p notify.BookingUpdated) error {
@@ -112,10 +112,18 @@ func (s *SMTPMailer) SendBookingUpdated(ctx context.Context, p notify.BookingUpd
 	if err != nil {
 		return err
 	}
-	return s.send(ctx, p.ToEmail, subject, body)
+	return s.send(ctx, p.ToEmail, subject, body, "")
 }
 
-func (s *SMTPMailer) send(_ context.Context, to, subject, htmlBody string) error {
+func (s *SMTPMailer) SendMinistryInterest(ctx context.Context, p notify.MinistryInterest) error {
+	subject, body, err := renderMinistryInterest(p)
+	if err != nil {
+		return err
+	}
+	return s.send(ctx, p.ToEmail, subject, body, p.ReplyTo)
+}
+
+func (s *SMTPMailer) send(_ context.Context, to, subject, htmlBody, replyTo string) error {
 	if to == "" {
 		return fmt.Errorf("empty recipient")
 	}
@@ -132,6 +140,9 @@ func (s *SMTPMailer) send(_ context.Context, to, subject, htmlBody string) error
 		"Subject: " + subject,
 		"MIME-Version: 1.0",
 		`Content-Type: text/html; charset="utf-8"`,
+	}
+	if replyTo != "" {
+		headers = append(headers, "Reply-To: "+replyTo)
 	}
 	msg := []byte(strings.Join(headers, "\r\n") + "\r\n\r\n" + htmlBody)
 

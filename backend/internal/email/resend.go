@@ -41,7 +41,7 @@ func (r *ResendMailer) SendDepositConfirmation(ctx context.Context, p notify.Dep
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendAllocationReleased(ctx context.Context, p notify.AllocationReleased) error {
@@ -49,7 +49,7 @@ func (r *ResendMailer) SendAllocationReleased(ctx context.Context, p notify.Allo
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendStaffAllocationReleased(ctx context.Context, p notify.StaffAllocationReleased) error {
@@ -57,7 +57,7 @@ func (r *ResendMailer) SendStaffAllocationReleased(ctx context.Context, p notify
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceInvoice) error {
@@ -65,7 +65,7 @@ func (r *ResendMailer) SendBalanceInvoice(ctx context.Context, p notify.BalanceI
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoice) error {
@@ -73,7 +73,7 @@ func (r *ResendMailer) SendCoachInvoice(ctx context.Context, p notify.CoachInvoi
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid) error {
@@ -81,7 +81,7 @@ func (r *ResendMailer) SendBalancePaid(ctx context.Context, p notify.BalancePaid
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendBalancePaidConfirmation(ctx context.Context, p notify.BalancePaidConfirmation) error {
@@ -89,7 +89,7 @@ func (r *ResendMailer) SendBalancePaidConfirmation(ctx context.Context, p notify
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.SponsorshipConfirmed) error {
@@ -97,7 +97,7 @@ func (r *ResendMailer) SendSponsorshipConfirmed(ctx context.Context, p notify.Sp
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendAccommodationChanged(ctx context.Context, p notify.AccommodationChangedNotice) error {
@@ -105,7 +105,7 @@ func (r *ResendMailer) SendAccommodationChanged(ctx context.Context, p notify.Ac
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
 }
 
 func (r *ResendMailer) SendBookingUpdated(ctx context.Context, p notify.BookingUpdated) error {
@@ -113,12 +113,21 @@ func (r *ResendMailer) SendBookingUpdated(ctx context.Context, p notify.BookingU
 	if err != nil {
 		return err
 	}
-	return r.send(ctx, p.ToEmail, subject, body)
+	return r.send(ctx, p.ToEmail, subject, body, "")
+}
+
+func (r *ResendMailer) SendMinistryInterest(ctx context.Context, p notify.MinistryInterest) error {
+	subject, body, err := renderMinistryInterest(p)
+	if err != nil {
+		return err
+	}
+	return r.send(ctx, p.ToEmail, subject, body, p.ReplyTo)
 }
 
 type resendRequest struct {
 	From    string   `json:"from"`
 	To      []string `json:"to"`
+	ReplyTo []string `json:"reply_to,omitempty"`
 	Subject string   `json:"subject"`
 	HTML    string   `json:"html"`
 }
@@ -129,16 +138,20 @@ type resendErrorBody struct {
 	StatusCode int    `json:"statusCode"`
 }
 
-func (r *ResendMailer) send(ctx context.Context, to, subject, htmlBody string) error {
+func (r *ResendMailer) send(ctx context.Context, to, subject, htmlBody, replyTo string) error {
 	if to == "" {
 		return fmt.Errorf("empty recipient")
 	}
-	payload, err := json.Marshal(resendRequest{
+	reqBody := resendRequest{
 		From:    r.from,
 		To:      []string{to},
 		Subject: subject,
 		HTML:    htmlBody,
-	})
+	}
+	if replyTo != "" {
+		reqBody.ReplyTo = []string{replyTo}
+	}
+	payload, err := json.Marshal(reqBody)
 	if err != nil {
 		return fmt.Errorf("marshal resend request: %w", err)
 	}

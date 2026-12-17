@@ -110,3 +110,13 @@ func (NoopMailer) SendBookingUpdated(_ context.Context, p notify.BookingUpdated)
 		p.ToEmail, subject, len(p.Items), p.AddedName)
 	return nil
 }
+
+func (NoopMailer) SendMinistryInterest(_ context.Context, p notify.MinistryInterest) error {
+	subject, _, err := renderMinistryInterest(p)
+	if err != nil {
+		return err
+	}
+	log.Printf("[email noop] to=%s reply_to=%s subject=%q ministry=%q visitor=%q",
+		p.ToEmail, p.ReplyTo, subject, p.MinistryName, p.VisitorName)
+	return nil
+}

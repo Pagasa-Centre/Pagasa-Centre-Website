@@ -16,6 +16,18 @@ type Mailer interface {
 	SendAccommodationChanged(ctx context.Context, p AccommodationChangedNotice) error
 	SendCoachInvoice(ctx context.Context, p CoachInvoice) error
 	SendBookingUpdated(ctx context.Context, p BookingUpdated) error
+	SendMinistryInterest(ctx context.Context, p MinistryInterest) error
+}
+
+type MinistryInterest struct {
+	ToEmail      string
+	ToName       string
+	ReplyTo      string
+	MinistryName string
+	VisitorName  string
+	VisitorEmail string
+	VisitorPhone string
+	VisitorMsg   string
 }
 
 type Amount struct {

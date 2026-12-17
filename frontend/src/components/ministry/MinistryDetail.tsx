@@ -9,8 +9,41 @@ import MinistryInfoCard from "./MinistryInfoCard";
 const HERO_HEIGHT = "min-h-[600px] sm:min-h-[640px] lg:min-h-[680px]";
 const HERO_HEIGHT_BG = "h-[600px] sm:h-[640px] lg:h-[680px]";
 
+function GetInvolvedCta({
+  href,
+  variant,
+}: {
+  href?: string;
+  variant: "hero" | "inline";
+}) {
+  const heroClass =
+    "inline-block px-10 py-4 bg-white text-neutral-900 font-bold uppercase tracking-widest text-sm hover:bg-primary hover:text-white transition-colors";
+  const inlineClass =
+    "inline-block px-10 py-4 bg-neutral-900 text-white font-bold uppercase tracking-widest text-sm hover:bg-primary transition-colors";
+  const mutedClass =
+    variant === "hero"
+      ? "inline-block px-10 py-4 bg-white/50 text-neutral-700 font-bold uppercase tracking-widest text-sm opacity-50 cursor-not-allowed"
+      : "inline-block px-10 py-4 bg-neutral-400 text-white font-bold uppercase tracking-widest text-sm opacity-50 cursor-not-allowed";
+
+  if (!href) {
+    return (
+      <span aria-disabled="true" className={mutedClass}>
+        Get Involved
+      </span>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      className={variant === "hero" ? heroClass : inlineClass}
+    >
+      Get Involved
+    </Link>
+  );
+}
+
 export default function MinistryDetail({ ministry }: { ministry: Ministry }) {
-  const ctaHref = ministry.getInvolvedHref ?? "/schedule";
   const sections = ministry.aboutSections ?? [{ body: [ministry.description] }];
 
   return (
@@ -49,12 +82,10 @@ export default function MinistryDetail({ ministry }: { ministry: Ministry }) {
                 <p className="text-white/85 text-lg leading-relaxed mb-10">
                   {ministry.description}
                 </p>
-                <Link
-                  href={ctaHref}
-                  className="inline-block px-10 py-4 bg-white text-neutral-900 font-bold uppercase tracking-widest text-sm hover:bg-primary hover:text-white transition-colors"
-                >
-                  Get Involved
-                </Link>
+                <GetInvolvedCta
+                  href={ministry.getInvolvedHref}
+                  variant="hero"
+                />
               </div>
             </div>
 
@@ -99,12 +130,10 @@ export default function MinistryDetail({ ministry }: { ministry: Ministry }) {
                 ))}
               </div>
               <div className="mt-10">
-                <Link
-                  href={ctaHref}
-                  className="inline-block px-10 py-4 bg-neutral-900 text-white font-bold uppercase tracking-widest text-sm hover:bg-primary transition-colors"
-                >
-                  Get Involved
-                </Link>
+                <GetInvolvedCta
+                  href={ministry.getInvolvedHref}
+                  variant="inline"
+                />
               </div>
             </div>
           </div>

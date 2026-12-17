@@ -22,3 +22,4 @@ func (NopMailer) SendAccommodationChanged(context.Context, AccommodationChangedN
 	return nil
 }
 func (NopMailer) SendBookingUpdated(context.Context, BookingUpdated) error { return nil }
+func (NopMailer) SendMinistryInterest(context.Context, MinistryInterest) error { return nil }

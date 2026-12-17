@@ -23,6 +23,7 @@ import (
 	consentapi "pagasacentre/backend/internal/api/consent"
 	paymentapi "pagasacentre/backend/internal/api/payment"
 	regapi "pagasacentre/backend/internal/api/registration"
+	ministryinterestapi "pagasacentre/backend/internal/api/ministryinterest"
 	sermonapi "pagasacentre/backend/internal/api/sermon"
 	"pagasacentre/backend/internal/auth"
 	"pagasacentre/backend/internal/billing"
@@ -44,6 +45,8 @@ import (
 	"pagasacentre/backend/internal/config"
 	"pagasacentre/backend/internal/email"
 	"pagasacentre/backend/internal/http/router"
+	"pagasacentre/backend/internal/ministryinterest"
+	ministryintereststorage "pagasacentre/backend/internal/ministryinterest/storage"
 	"pagasacentre/backend/internal/notify"
 	"pagasacentre/backend/internal/payment"
 	"pagasacentre/backend/internal/registration"
@@ -242,6 +245,9 @@ func main() {
 	cronScheduler.Start()
 	defer cronScheduler.Stop()
 
+	ministryInterestRepo := ministryintereststorage.NewRepository(pool)
+	ministryInterestSvc := ministryinterest.NewService(ministryInterestRepo, mailer)
+
 	sermonRepo := sermonstorage.NewRepository(pool)
 	var sermonFinder sermon.LiveFinder
 	if cfg.YouTubeAPIKey != "" && cfg.YouTubeChannelID != "" {
@@ -312,8 +318,9 @@ func main() {
 		RegistrationHandler:  regapi.NewHandler(regSvc),
 		PaymentHandler:       paymentapi.NewHandler(paySvc, reconSvc, stripeCli),
 		ConsentHandler:       consentapi.NewHandler(),
-		SermonHandler:        sermonapi.NewHandler(sermonSvc),
-		CampSvc:              campSvc,
+		SermonHandler:           sermonapi.NewHandler(sermonSvc),
+		MinistryInterestHandler: ministryinterestapi.NewHandler(ministryInterestSvc),
+		CampSvc:                 campSvc,
 		RegSvc:               regSvc,
 		AdminSvc:             adminSvc,
 		AdminHub:             adminHub,

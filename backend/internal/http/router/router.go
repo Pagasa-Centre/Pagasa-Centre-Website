@@ -16,6 +16,7 @@ import (
 	consentapi "pagasacentre/backend/internal/api/consent"
 	paymentapi "pagasacentre/backend/internal/api/payment"
 	regapi "pagasacentre/backend/internal/api/registration"
+	ministryinterestapi "pagasacentre/backend/internal/api/ministryinterest"
 	sermonapi "pagasacentre/backend/internal/api/sermon"
 	"pagasacentre/backend/internal/auth"
 	"pagasacentre/backend/internal/camp"
@@ -43,7 +44,8 @@ type Config struct {
 	RegistrationHandler  *regapi.Handler
 	PaymentHandler       *paymentapi.Handler
 	ConsentHandler       *consentapi.Handler
-	SermonHandler        *sermonapi.Handler
+	SermonHandler           *sermonapi.Handler
+	MinistryInterestHandler *ministryinterestapi.Handler
 
 	CampSvc  *camp.Service
 	RegSvc   *registration.Service
@@ -87,6 +89,7 @@ func New(cfg Config) http.Handler {
 		r.Post("/payments/webhook", cfg.PaymentHandler.Webhook())
 		r.Get("/consent-form", cfg.ConsentHandler.GetConsentForm())
 		r.Get("/sermons/latest", cfg.SermonHandler.GetLatest())
+		r.Post("/ministry-interest", cfg.MinistryInterestHandler.Submit())
 	})
 
 	r.Route("/camp-admin", func(r chi.Router) {

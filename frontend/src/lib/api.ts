@@ -77,6 +77,24 @@ export const sermons = {
   latest: () => apiFetch<LatestSermon>("/api/sermons/latest"),
 };
 
+// --- Ministry get involved ---
+
+export type MinistryInterestSubmit = {
+  ministry_id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  message?: string;
+};
+
+export const ministryInterest = {
+  submit: (body: MinistryInterestSubmit) =>
+    apiFetch<{ ok: boolean }>("/api/ministry-interest", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+};
+
 // --- Camp registration ----------------------------------------------------
 
 export type CampConfig = {
