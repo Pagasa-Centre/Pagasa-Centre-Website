@@ -36,4 +36,5 @@ INSERT INTO ministry_leaders (ministry_id, name, email) VALUES
     ('creative-arts', 'Nathan Gordon', 'ngdice@hotmail.com'),
     ('music-ministry', 'Rommel Butawan', 'rbutawan@yahoo.co.uk'),
     ('ushering-security', 'Bhing Oliveros', 'bhingoliveros@yahoo.com'),
-    ('ushering-security', 'Ash Ramanah', 'ashvin_ramanah@hotmail.com');
+    ('ushering-security', 'Ash Ramanah', 'ashvin_ramanah@hotmail.com'),
+    ('wildsons', 'Gosh Ambat', 'gian.ambat@hotmail.com');

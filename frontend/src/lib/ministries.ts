@@ -24,12 +24,14 @@ export const ministries: Ministry[] = [
   },
   {
     id: "wildsons",
+    getInvolvedHref: "/ministry/wildsons/get-involved",
     name: "Wildsons",
     day: "Friday",
     time: "6:30 PM",
     description:
       "To all youth, join us every Friday at 6:30 PM for Wildsons — a space built for the next generation.",
     imageUrl: "/ministry-wildsons.jpg",
+    leaders: [{ name: "Gosh Ambat" }],
   },
   {
     id: "production-team",
